@@ -1,0 +1,204 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600&display=swap");
+
+:root {
+  color-scheme: light;
+  --bg: #f5efe3;
+  --surface: #fff7eb;
+  --ink: #1d1b16;
+  --accent: #d25b2a;
+  --accent-dark: #9f3c16;
+  --muted: #a8937d;
+  --grid: #d9c6ad;
+  --shadow: 0 18px 40px rgba(29, 27, 22, 0.15);
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Plus Jakarta Sans", "Avenir", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top left, #ffe8d2, #f5efe3 55%, #f0e4d3 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.app {
+  width: min(980px, 92vw);
+  display: grid;
+  gap: 2.5rem;
+  padding: 3.5rem 2.5rem;
+  background: var(--surface);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.app::before,
+.app::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(210, 91, 42, 0.15), rgba(210, 91, 42, 0));
+  pointer-events: none;
+}
+
+.app::before {
+  width: 280px;
+  height: 280px;
+  top: -140px;
+  right: -120px;
+}
+
+.app::after {
+  width: 220px;
+  height: 220px;
+  bottom: -120px;
+  left: -60px;
+}
+
+.header {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 3vw + 1rem, 3.5rem);
+  margin: 0;
+}
+
+.subhead {
+  margin: 0;
+  max-width: 32ch;
+  color: #524739;
+  font-size: 1rem;
+}
+
+.panel {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.status {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(70px, 1fr));
+  gap: 12px;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  background: #fffdf9;
+  border: 2px solid var(--grid);
+  border-radius: 18px;
+  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-weight: 700;
+  color: var(--accent-dark);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cell:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(210, 91, 42, 0.18);
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+  color: var(--ink);
+  background: #f8f1e7;
+  box-shadow: none;
+  transform: none;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(210, 91, 42, 0.3);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--accent-dark);
+  border: 2px solid var(--accent);
+}
+
+.score {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #efe2ce;
+}
+
+.score div {
+  display: grid;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.label {
+  text-transform: uppercase;
+  letter-spacing: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.value {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+@media (max-width: 640px) {
+  .app {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}
